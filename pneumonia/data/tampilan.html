@@ -1,0 +1,62 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+  <title>Napas Sehatku!</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" type="text/css" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    
+    <div class="logo-container">
+      <img src="LOGOTELKOM_INDONESIA.png" alt="Logo Telkom" class="logo">
+      
+      <img src="LOGODANANTARA(1)_page-0001.jpg" alt="Logo Danantara" class="logo logo-danantara">
+      
+      <img src="AyoBerAKSI.png" alt="Logo Ayo Beraksi" class="logo">
+      
+      <img src="LogoBISA.png" alt="Logo BISA" class="logo">
+    </div> 
+
+   <h1><i class="fas fa-lungs"></i> Rompi Deteksi Dini Penyakit Paru-Paru <i class="fas fa-child"></i></h1>
+    <h2>Tim Salutaris</h2>
+
+<div class="breathing-animation-container" id="breathing-animation">
+      <div class="breathing-circle" id="breathing-indicator"></div>
+      <img src="lungs.png" alt="Napas" id="breathing-icon">
+    </div>
+
+    <div class="card header-card" id="header-card">
+      <div class="data-label">Aku sedang...</div>
+      <div id="status" class="status phase-init">Memulai...</div>
+    </div>
+
+    
+    <div class="data-grid">
+        <div class="card data-card" id="rr-card">
+          <div class="data-label">Napas per menit</div>
+          <div id="rr" class="data-value">0.0</div>
+        </div>
+
+        <div class="card data-card" id="breath-count-card">
+          <div class="data-label">Sudah bernapas</div>
+          <div id="breaths" class="data-value">0</div>
+          <div class="sub-label">(dalam <span id="seconds">0</span> detik)</div>
+        </div>
+    </div>
+
+    <div class="card result-card" id="result-card">
+      <div class="data-label">Hasilnya...</div>
+      <div id="diagnosis" class="diagnosis-text diagnosis-init">--</div>
+      <i id="diagnosis-icon" class="diagnosis-icon fas fa-question-circle"></i>
+    </div>
+
+    <div class="info-footer">
+      Axis: <span id="axis">?</span> | Pola: <span id="pattern">N/A</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

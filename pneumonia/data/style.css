@@ -1,0 +1,263 @@
+/* ============================================================
+   1. PENGATURAN DASAR & BODY
+   ============================================================ */
+body {
+  font-family: 'Comic Sans MS', 'Arial', sans-serif; /* Font ramah anak */
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(to bottom right, #87CEEB, #F0F8FF); /* Gradien langit cerah */
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #333;
+}
+
+.container {
+  max-width: 600px;
+  width: 90%;
+  margin: 20px auto;
+  padding: 25px;
+  background-color: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  border: 2px solid #6495ED; /* Border biru */
+}
+
+/* ============================================================
+   2. LOGO (4 Logo Berjajar)
+   ============================================================ */
+.logo-container {
+  display: flex;
+  justify-content: center; /* Rata tengah */
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px dashed #ccc;
+  gap: 15px; /* Jarak antar logo */
+  flex-wrap: wrap; /* Agar logo turun ke bawah jika layar HP sempit */
+}
+
+.logo {
+  height: 40px; /* Tinggi standar untuk logo biasa */
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.1));
+}
+
+/* === KHUSUS LOGO DANANTARA (LEBIH BESAR) === */
+.logo-danantara {
+  height: 65px; /* Jauh lebih besar dari 40px */
+  margin: 0 5px;
+}
+
+.logo:hover {
+  transform: scale(1.1); /* Efek membesar saat disentuh cursor */
+}
+
+/* ============================================================
+   3. TYPOGRAPHY (JUDUL H1 & H2)
+   ============================================================ */
+h1 {
+  color: #4682B4;
+  font-size: 1.6em;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+}
+
+h1 .fas { margin: 0 10px; }
+h1 .fa-lungs { color: #FF69B4; animation: pulse 2s ease-in-out infinite; }
+h1 .fa-child { color: #FFD700; animation: wiggle 3s ease-in-out infinite; transform-origin: bottom; }
+
+/* Gaya untuk "Tim Salutaris" */
+h2 {
+  color: #5F9EA0;
+  font-size: 1.5em;
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-weight: normal;
+  opacity: 0;
+  animation: fade-in 1s ease-out forwards;
+  animation-delay: 0.5s; /* Muncul sedikit terlambat */
+}
+
+/* ============================================================
+   4. ANIMASI PERNAPASAN UTAMA (TENGAH)
+   ============================================================ */
+.breathing-animation-container {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 10px auto 30px auto; /* Jarak atas/bawah */
+  opacity: 0;
+  animation: pop-in 0.6s ease-out forwards;
+  animation-delay: 0.2s;
+}
+
+.breathing-circle {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: #ADD8E6;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: scale(1);
+  opacity: 0.6;
+  transition: transform 0.8s ease-in-out, opacity 0.8s, background-color 0.8s;
+}
+
+/* State saat Inspirasi (Lingkaran Membesar) */
+.breathing-circle.inspire { transform: scale(1.3); opacity: 0.9; background-color: #6495ED; }
+/* State saat Ekspirasi (Lingkaran Mengecil) */
+.breathing-circle.expire { transform: scale(0.9); opacity: 0.4; background-color: #B0E0E6; }
+
+/* GAMBAR PARU-PARU DI TENGAH */
+#breathing-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Wajib untuk centering */
+  width: 70px; /* Ukuran gambar */
+  height: auto;
+  z-index: 10;
+  
+  /* ANIMASI GERAK-GERAK (BERDENYUT) TERUS MENERUS */
+  animation: breathe-icon 3s ease-in-out infinite;
+}
+
+/* ============================================================
+   5. KARTU DATA (CARDS)
+   ============================================================ */
+.card {
+  background: #E0FFFF;
+  border-radius: 15px;
+  padding: 15px;
+  margin-top: 15px;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  border: 1px solid #ADD8E6;
+  opacity: 0;
+  animation: pop-in 0.6s ease-out forwards;
+}
+
+/* Delay agar kartu muncul satu per satu */
+#header-card { animation-delay: 0.3s; }
+#rr-card { animation-delay: 0.5s; }
+#breath-count-card { animation-delay: 0.7s; }
+#result-card { animation-delay: 0.9s; }
+
+.header-card { background: #FFE4E1; color: #6A5ACD; font-weight: bold; }
+.result-card { background: #FFFACD; color: #8B4513; position: relative; overflow: hidden; padding-bottom: 30px; }
+.data-card { background: #D8F2FF; }
+
+/* Teks di dalam kartu */
+.data-label { font-size: 1.1em; color: #666; margin-bottom: 5px; }
+.sub-label { font-size: 0.8em; color: #888; }
+.data-value { font-size: 2.5em; color: #007bff; font-weight: bold; margin-bottom: 5px; text-shadow: 1px 1px 0px #fff; }
+
+/* ============================================================
+   6. STATUS & HASIL
+   ============================================================ */
+.status { font-size: 1.6em; font-weight: bold; margin-top: 5px; padding: 8px; border-radius: 10px; transition: all 0.5s; }
+.phase-init { color: #6c757d; background-color: #f8f9fa; border: 1px dashed #ccc; }
+.phase-calibration { color: #d35400; background-color: #ffeaa7; border: 1px solid #fdcb6e; }
+.phase-monitoring { color: #27ae60; background-color: #dff9fb; border: 1px solid #badc58; }
+.phase-complete { color: #2980b9; background-color: #74b9ff; color: white; }
+
+.diagnosis-text { font-size: 2.2em; font-weight: bold; margin-top: 10px; padding-bottom: 5px; }
+.diagnosis-icon { font-size: 3.5em; position: absolute; bottom: -5px; right: 10px; opacity: 0.3; }
+
+/* Warna Hasil */
+.diagnosis-init { color: #ccc; }
+.diagnosis-NORMAL { color: #28a745; }
+.diagnosis-BORDERLINE { color: #ffc107; }
+.diagnosis-DANGER { color: #dc3545; }
+
+.diagnosis-NORMAL + .diagnosis-icon::before { content: "\f118"; } /* Smile */
+.diagnosis-BORDERLINE + .diagnosis-icon::before { content: "\f11a"; } /* Meh */
+.diagnosis-DANGER + .diagnosis-icon::before { content: "\f119"; } /* Frown */
+
+/* Animasi saat hasil muncul */
+.diagnosis-icon.animate-result { animation: jiggle-result 0.8s ease-out forwards; opacity: 0.8; }
+
+.info-footer { font-size: 0.8em; color: #999; margin-top: 25px; padding-top: 10px; border-top: 1px dashed #ccc; }
+
+/* ============================================================
+   7. KEYFRAMES (DEFINISI ANIMASI)
+   ============================================================ */
+/* Animasi "Pop In" untuk kartu */
+@keyframes pop-in {
+  0% { transform: scale(0.8); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Animasi "Pulse" untuk ikon lungs di judul */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Animasi "Wiggle" untuk ikon anak */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(10deg); }
+  75% { transform: rotate(-10deg); }
+}
+
+/* Animasi "Fade In" untuk teks */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Animasi "Breathe Icon" (Gerak-gerak di tengah) */
+@keyframes breathe-icon {
+  0% { transform: translate(-50%, -50%) scale(1); }
+  50% { transform: translate(-50%, -50%) scale(1.15); } /* Membesar sedikit */
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Animasi "Jiggle" untuk hasil akhir */
+@keyframes jiggle-result {
+  0% { transform: scale(0.5) rotate(0deg); }
+  25% { transform: scale(1.2) rotate(15deg); }
+  50% { transform: scale(1.2) rotate(-15deg); }
+  75% { transform: scale(1.1) rotate(5deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* ============================================================
+   8. RESPONSIVE DESIGN (MEDIA QUERIES)
+   ============================================================ */
+
+/* Untuk Laptop & Tablet (Layar Lebar) */
+@media (min-width: 600px) {
+  .data-grid {
+    display: flex;
+    gap: 15px;
+  }
+  .data-grid .card {
+    flex: 1;
+    margin-top: 15px;
+  }
+}
+
+/* Untuk HP Kecil (Layar Sempit) */
+@media (max-width: 400px) {
+  h1 { font-size: 1.4em; }
+  h2 { font-size: 1em; }
+  
+  .logo-container { gap: 10px; }
+  .logo { height: 30px; }
+  .logo-danantara { height: 50px; } /* Tetap lebih besar dari yang lain */
+  
+  .container { width: 95%; padding: 15px; }
+  .data-value { font-size: 2em; }
+}
